@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Антонио Гауди — Архитектор Мечты</title>
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+  <style>
+    /* Глобальные переменные */
+:root {
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2rem;
+    --space-xxl: 3rem;
+    --radius: 12px;
+    --color-bg: #fdfaf3;
+    --color-text: #253545;
+    --color-accent: #c0392b;
+    --card-width: 320px;
+    --card-height: 420px;
+    --shadow: 0 6px 16px rgba(0,0,0,0.15);     /* тень */
+    --transition: 0.6s cubic-bezier(0.175,0.885,0.32,1.275);     /* кривая безье */
+    --fallback-bg: #e0d3c5;
+}
+/* нулевые настройки страницы */
+*,*::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    color: var(--color-text);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-image: url("https://i2017.otzovik.com/2017/07/21/5159993/img/73368594.jpeg");
+    background-size: cover;     /* свойство cover - покрывает всю страницу изображением и сохраняет пропорции  */
+    background-attachment: fixed;    /* фиксация изображения относительно окна браузера */
+    line-height: 1.6;   /* межстрочный интервал */
+    min-height: 100vh;  /* 100vh - 100% от высоты всего окна браузера */
+    padding: var(--space-xxl) var(--space-m);
+}
+/* Общие стили для основных блоков */
+header, .bio, .cards-section, footer {
+    background: rgba(255, 253, 245, 0.92);
+    margin-bottom: var(--space-xl);
+    padding: var(--space-l) var(--space-xl);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+h1, h2, h3 {
+    color: var(--color-accent);
+    margin-bottom: var(--space-m);
+}
+h1 {
+    font-size: 2.8rem;
+    text-align: center;
+
+}
+h2 {
+    font-size: 2rem;
+    text-align: center;
+    
+}
+h3 {
+    font-size: 1.8rem;
+    text-align: center;
+    
+}
+.intro {
+    text-align: center;
+    font-size: 1.2rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+.bio p {
+    margin-bottom: var(--space-l);
+}
+.cards {
+    text-align: center;
+    padding-top: var(--space-l);
+}
+.card {
+    display: inline-block;   /* не ломает строку карточки выстраиваются горизонтально */
+    width: var(--card-width);
+    height: var(--card-height);
+    margin: var(--space-m);
+    vertical-align: top;    /* выравнивает по верхнему левому краю (если карточки разной высоты по умолчанию они выравниваются по нижней базовой линии)*/
+    perspective: 1200px;    /* глубина восприятия для элементов с 3д трансформацией */
+    
+}
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+}
+.card:hover .card-inner {
+    transform: rotateY(180deg);  /* поворот карточки на 180 градусов по оси Y */
+}
+.card-front, .card-back {
+    width: 100%;
+    height: 100%;
+    /* прижатие к левому верхнему углу */
+    top: 0;
+    left: 0;
+    position: absolute;  /* наложение карточек друг на друга */
+    box-shadow: var(--shadow);   /* тень обеих сторон карточек */ 
+    border-radius: var(--radius);
+    backface-visibility: hidden;     /* скрыть видимость обратной стороны элемента */
+    overflow: hidden;   /* обрезает все что выходит за границы карточки */
+}
+/* запосной фон карточек, если не загрузится изображение */
+.card-front {
+    background-color: var(--fallback-bg);
+}
+.sagrada .card-front {
+    background-image: url("https://i2017.otzovik.com/2017/07/21/5159993/img/73368594.jpeg");
+    background-size: cover;     /* без потери качества изображения */
+    background-position: center;
+}
+.card-back {
+    background: var(--color-bg);
+    transform: rotateY(180deg);
+}
+.card-back-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    text-align: center;
+    padding: var(--space-s);
+    width: 85%;
+    transform: translate(-50%,-50%);
+}
+.card-back h3 {
+    margin-bottom: var(--space-s);
+    font-size: 1.5rem;
+}
+.card-back p {
+    margin-bottom: var(--space-s);
+    font-size: 0.80rem;
+}
+/* Для парка Гуэль - через ::before */
+.park-guell .card-front{
+    position: relative;
+}
+.park-guell .card-front::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://www.casabatllo.es/wp-content/uploads/2025/06/Web_Facana-3.jpg?x82125");
+    background-size: cover;
+    background-position: center;
+    background-color: var(--fallback-bg);
+}
+   </style>
+   <link rel="stylesheet" href="https://github.com/sindresorhus/modern-normalize/blob/main/modern-normalize.css">
+</head>
+<body>
+  <header>
+    <h1>Антонио Гауди</h1>
+    <p class="intro">Гениальный испанский архитектор, чьи работы стали символом модернизма и вдохновением для всего мира.</p>
+  </header>
+<main>
+  <section class="bio">
+    <h2>Жизнь и наследие</h2>
+    <p>
+      Антонио Гауди (1852–1926) — выдающийся каталонский архитектор, главная фигура архитектурного модернизма в Испании.
+      Он родился в провинции Таррагона и с детства проявлял интерес к природе и геометрии, что позже глубоко отразилось в его работах.
+    </p>
+    <p>
+      Гауди отошёл от прямых линий и классических форм, черпая вдохновение в природе: раковинах, деревьях, костях, волнах.
+      Его здания — это «живые организмы», в которых архитектура, скульптура, декор и инженерия сливаются в единое целое.
+    </p>
+    <p>
+      В 1984–2005 годах семь его самых знаменитых сооружений были включены в список Всемирного наследия ЮНЕСКО.
+      Гауди посвятил последние 15 лет жизни строительству храма Саграда Фамилия, в котором и был похоронен.
+    </p>
+  </section>
+  <section class="cards-section">
+    <h2>Шедевры Гауди</h2>
+    <div class="cards">
+      <!-- Саграда Фамилия -->
+      <div class="card sagrada">
+        <div class="card-inner">
+          <div class="card-front" aria-label="Фасад Саграда Фамилия"></div>
+          <div class="card-back">
+            <div class="card-back-content">
+              <h3>Саграда Фамилия</h3>
+              <p>Собор Святого Семейства — главный проект Гауди. Строительство началось в 1882 г. и продолжается до сих пор.
+              Гауди заложил в храм символику Священного Писания: фасады Рождества, Страшного суда и Славы,
+              18 башен (12 апостолов, 4 евангелиста, Дева Мария и Христос).
+              Завершение намечено к 2026 году — 100-летию со дня смерти архитектора.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Парк Гуэль -->
+      <div class="card park-guell">
+        <div class="card-inner">
+          <div class="card-front" aria-label="Мозаичная скамья в Парке Гуэль"></div>
+          <div class="card-back">
+            <div class="card-back-content">
+              <h3>Парк Гуэль</h3>
+              <p>Построен в 1900–1914 гг. как жилой район, но не нашёл покупателей. Сегодня — общественный парк и шедевр ландшафтной архитектуры.
+              Здесь — знаменитая мозаичная скамья-змей, колонны-пальмы, дракон из трясин и вход с имбирным домиком.
+              Гауди жил здесь с 1906 по 1925 год — его дом теперь музей.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Каса Батльо -->
+      <div class="card casa-batllo">
+        <div class="card-inner">
+          <div class="card-front" aria-label="Фасад Каса Батльо"></div>
+          <div class="card-back">
+            <div class="card-back-content">
+              <h3>Каса Батльо</h3>
+              <p>Перестроена Гауди в 1904–1906 гг. для промышленника Жозепа Батльо.
+              Нет ни одной прямой линии: балконы — как маски, крыша — как спинка дракона,
+              а внутренний двор напоминает морское дно.
+              Здание символизирует легенду о святом Георгии и драконе.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer>
+    <p>© 2025 • Архитектурное наследие Антонио Гауди • Барселона, Испания</p>
+  </footer>
+</body>
+</html>
